@@ -1,0 +1,129 @@
+Objetivo: 
+Analizar e implementar las funcionalidades y la arquitectura del software, aplicando los conocimientos adquiridos durante las semanas de clase.
+
+Instrucciones: 
+Para el desarrollo de esta actividad, el estudiante deberá seguir las siguientes etapas: 
+
+Paso 1. Inicio del Desarrollo de Software./ Configuración del entorno
+El estudiante deberá: 
+
+Configurar un repositorio en GitHub para el desarrollo del proyecto. 
+Subir los diagramas de flujo elaborados a partir de las funcionalidades identificadas. 
+Preparar el entorno de desarrollo (lenguaje, herramientas, IDE, etc.). 
+Iniciar la codificación del software. 
+Presentar un avance inicial del desarrollo del sistema. 
+Entregables del Paso 1 
+
+Link del repositorio de GitHub 
+Diagramas de flujo cargados en el repositorio 
+Avance del código del programa 
+Video explicativo que incluya: 
+Configuración del repositorio 
+Explicación del avance del código 
+Relación con los diagramas 
+
+Paso 2. Desarrollo del programa seleccionado.
+El estudiante deberá: 
+
+Implementar las funcionalidades principales del software. 
+Aplicar estructuras lógicas (condicionales). 
+Implementar estructuras repetitivas (bucles). 
+Organizar el código de manera clara y estructurada. 
+Incluir comentarios en las partes más importantes o complejas. 
+Entregables del Paso 2 
+
+Código actualizado en el repositorio de GitHub 
+Video explicativo del avance del desarrollo 
+Video demostrativo del funcionamiento del programa 
+
+
+Evaluación:
+
+La actividad será evaluada en función a la rúbrica de evaluación
+
+A. Autónomo 2. Lógica de Programación		
+Criterios	Calificaciones	Puntos
+Evidencia: Selecciona y utiliza información para investigar un punto de vista o conclusión “Paso 1”	Alcanzado	/1 pts
+	La información se toma de las fuentes con criterios de interpretación y evaluación suficientes como para desarrollar un completo análisis o síntesis. Los puntos de vista de los expertos son cuestionados a profundidad.	
+	1 pts	
+	En proceso	
+	La información es tomada de las fuentes con suficiente criterio interpretativo y evaluativo como para desarrollar una análisis o síntesis coherente. Los puntos de vista de los expertos son cuestionados.	
+	0.75 pts	
+	Deficiente	
+	La información es tomada de las fuentes con algún criterio interpretativo y evaluativo, pero no suficiente como para desarrollar una análisis o síntesis coherente. Los puntos de vista de los expertos son tomados en su mayoría como hechos, casi sin cuestionarlos.	
+	0.5 pts	
+	Carente	
+	La información es tomada de las fuentes sin interpretación o evaluación. Los puntos de vista de los expertos son tomados en su mayoría como hechos, sin cuestionarlos.	
+	0 pts	
+Posición del estudiante: (perspectiva, tesis, hipótesis) “Paso 1”	Alcanzado	/1 pts
+	La posición específica (perspectiva, tesis, hipótesis) es creativa, tomando en cuenta las complejidades del tema. Los límites de su posición (perspectiva, tesis, hipótesis) son reconocidos. Los puntos de vista de otros se sintetizan dentro de su posición (perspectiva, tesis, hipótesis)..	
+	1 pts	
+	En proceso	
+	La posición específica (perspectiva, tesis, hipótesis) toma en cuenta las complejidades del tema. Los puntos de vista de otros se toman en cuenta dentro de su posición (perspectiva, tesis, hipótesis).	
+	0.75 pts	
+	Deficiente	
+	La posición específica (perspectiva, tesis, hipótesis) reconoce distintos aspectos del tema.	
+	0.5 pts	
+	Carente	
+	Establece su posición específica (perspectiva, tesis, hipótesis) pero de manera simple y obvia	
+	0 pts	
+Conclusiones y logros relacionados: (implicaciones y consecuencias) “Paso 1”	Alcanzado	/2 pts
+	Las conclusiones y logros relacionados (consecuencias e implicaciones) son lógica y reflejan que el estudiante ha realizado una evaluación sustentara y que posee la destreza de ordenar por prioridades la evidencia y las perspectivas discutidas..	
+	2 pts	
+	En proceso	
+	La conclusión está vinculada de manera lógica a una gama de información que incluye puntos de vista opuestos; identifica claramente los logros (consecuencias e implicaciones) relacionados.	
+	1 pts	
+	Deficiente	
+	La conclusión está vinculada de manera lógica porque se ha escogido la información para que se adapte a la conclusión deseada; algunos logros (consecuencias e implicaciones) relacionados son identificados claramente.	
+	0.5 pts	
+	Carente	
+	La conclusión está vinculada de manera inconsistente a alguna información discutida; Se ha simplificado demasiado los logros (consecuencias e implicaciones) relacionados.	
+	0 pts	
+Adquiriendo Competencias “Paso 2”	Alcanzado	/2 pts
+	Reflexionar: Evalúa procesos y productos creativos utilizando un criterio apropiado para el campo.	
+	2 pts	
+	En proceso	
+	Crea: Crea un objeto, solución o idea completamente nuevos y apropiados para el campo.	
+	1 pts	
+	Deficiente	
+	Adapta: Adapta con éxito y utilizando sus propias especificaciones un modelo apropiado.	
+	0.5 pts	
+	Carente	
+	Modela: Reproduce con éxito un modelo apropiado.	
+	0 pts	
+Aceptando Contradicciones “Paso 2”	Alcanzado	/2 pts
+	Integra completamente ideas o perspectivas alternativas, distintas o contradictorias.	
+	2 pts	
+	En proceso	
+	Incluye ideas y perspectivas alternativas, distintas o contradictorias de una manera exploratoria.	
+	1 pts	
+	Deficiente	
+	Incluye (reconoce el valor de) ideas o perspectivas alternativas, distintas o contradictorias de alguna manera.	
+	0.5 pts	
+	Carente	
+	Menciona de pasada ideas o perspectivas alternativas, distintas o contradictorias.	
+	0 pts	
+Pensamiento Innovador. “Paso 2”	Alcanzado	/2 pts
+	Desarrolla ideas, preguntas, formas o productos únicos para producir nuevo conocimiento o conocimiento que supera los límites.	
+	2 pts	
+	En proceso	
+	Crea ideas, preguntas, formatos o productos nuevos y únicos.	
+	1 pts	
+	Deficiente	
+	Experimenta creando ideas, preguntas, formatos o productos nuevos y únicos.	
+	0.5 pts	
+	Carente	
+	Reformula un grupo de ideas disponibles.	
+	0 pts	
+Vinculando, sintetizando, transformando	Alcanzado	/2 pts
+	Transforma ideas o soluciones en formas completamente nuevas.	
+	2 pts	
+	En proceso	
+	Sintetiza ideas o soluciones en un todo coherente.	
+	1 pts	
+	Deficiente	
+	Conecta ideas o soluciones de manera única.	
+	0.5 pts	
+	Carente	
+	Reconoce conexiones existentes dentro de las ideas o soluciones.	
+	0 pts	

@@ -1,0 +1,170 @@
+================================================================================
+GUIÓN DE VIDEO EXPLICATIVO Y DEMOSTRATIVO
+Proyecto: Juego del Ahorcado (MVP en Python + Tkinter)
+Estudiante: Edwin Benítez
+Duración estimada: 3 a 4 minutos
+================================================================================
+
+
+--------------------------------------------------------------------------------
+1. INTRODUCCIÓN (~20 segundos)
+--------------------------------------------------------------------------------
+[En pantalla: Mostrar la carpeta "Autonomo 2" con los archivos ahorcado.py,
+ palabras.txt, diagrama_flujo_mejorado.png y diagrama_arquitectura_3_capas.png]
+
+"Hola, mi nombre es Edwin Benítez y en este video voy a presentar el desarrollo
+de mi proyecto de Lógica de Programación: un MVP del juego del Ahorcado,
+programado en Python con interfaz gráfica nativa de Tkinter, diseñado para
+ejecutarse de manera local para un solo jugador leyendo las palabras desde un
+archivo de texto llamado palabras.txt.
+
+Voy a explicar primero los diagramas, luego el código y su relación con ellos,
+y finalmente una demostración del funcionamiento en vivo."
+
+
+--------------------------------------------------------------------------------
+2. EXPLICACIÓN DEL DIAGRAMA DE FLUJO MEJORADO (~50 segundos)
+--------------------------------------------------------------------------------
+[En pantalla: Abrir la imagen "diagrama_flujo_mejorado.png"]
+
+"Partiendo del diagrama inicial que trabajamos antes, realicé varias mejoras
+importantes para que represente el funcionamiento real del programa:
+
+1. Primero, utilicé simbología estándar de diagramas de flujo: óvalos para
+   inicio y fin, cilindro para el archivo local, paralelogramos para entrada y
+   salida, rectángulos para procesos y rombos para decisiones.
+
+2. Al inicio, el programa lee y limpia las palabras desde palabras.txt y valida
+   si el archivo contiene palabras válidas; si no existe o está vacío, muestra
+   un error y termina.
+
+3. Si el archivo es válido, elige una palabra secreta al azar sin repetir la
+   anterior e inicializa el contador en 0 fallos, con un máximo de 8 fallos
+   permitidos.
+
+4. En cada turno, el jugador escribe una letra y pulsa el botón 'Enviar'. Aquí
+   añadí dos validaciones clave que antes no estaban: primero verifica que sea
+   una sola letra de la A a la Z, y luego verifica que no haya sido usada antes;
+   si no cumple, muestra un aviso y vuelve a pedir la letra sin sumar fallos.
+
+5. Si la letra es válida, se comprueba si está en la palabra secreta:
+   - Si acierta, se revelan las letras acertadas y se evalúa si la palabra ya
+     está completa para mostrar el mensaje de victoria.
+   - Si falla, se suma 1 fallo y se dibuja la siguiente parte del ahorcado;
+     mientras los fallos sean menores a 8, pasa al siguiente turno, y al llegar
+     a 8, muestra el mensaje de derrota revelando la palabra secreta.
+
+6. Finalmente, agregué la decisión '¿Jugar de nuevo?', que permite reiniciar
+   una nueva partida o finalizar el programa."
+
+
+--------------------------------------------------------------------------------
+3. EXPLICACIÓN DEL DIAGRAMA DE ARQUITECTURA DE TRES CAPAS (~45 segundos)
+--------------------------------------------------------------------------------
+[En pantalla: Abrir la imagen "diagrama_arquitectura_3_capas.png"]
+
+"Para mantener el proyecto ordenado y fácil de entender, estructuré el juego
+bajo una arquitectura de tres capas dentro del equipo local:
+
+- En la parte superior está la Capa de Presentación, hecha con Tkinter. Se
+  encarga únicamente de lo que ve e interactúa el usuario: el panel izquierdo
+  con la palabra oculta, el contador de fallos y el botón 'Enviar', y el panel
+  derecho con el lienzo Canvas donde se dibuja el muñeco en 8 pasos.
+
+- En el centro está la Capa de Lógica de Negocio, escrita en Python puro. Aquí
+  están todas las reglas del juego: seleccionar palabras, validar letras, contar
+  los fallos hasta 8 y detectar si el jugador gana o pierde. No depende de la
+  interfaz gráfica.
+
+- Y en la base está la Capa de Datos, encargada de leer y normalizar las
+  palabras desde el archivo local palabras.txt. Gracias a esta separación,
+  puedo agregar o editar palabras en palabras.txt sin tener que modificar el
+  código del juego."
+
+
+--------------------------------------------------------------------------------
+4. EXPLICACIÓN DEL CÓDIGO Y RELACIÓN CON LOS DIAGRAMAS (~1 minuto 30 segundos)
+--------------------------------------------------------------------------------
+[En pantalla: Mostrar brevemente "palabras.txt" y luego abrir "ahorcado.py"]
+
+"Aquí podemos ver palabras.txt, que almacena 25 palabras, una por línea. Ahora
+pasamos a ahorcado.py, que está organizado en tres secciones comentadas
+exactamente igual que el diagrama de arquitectura:
+
+[Desplazar a líneas 1 - 47: CAPA 1 - CAPA DE DATOS]
+Al inicio importo únicamente librerías nativas de Python (os, random y tkinter)
+y defino la constante MAX_FALLOS = 8.
+En la Capa de Datos tengo dos funciones:
+- limpiar_palabra(), que quita espacios, convierte a mayúsculas y remueve
+  tildes usando un bucle for.
+- cargar_palabras(), que verifica con un condicional if si palabras.txt existe
+  y recorre cada línea del archivo con un bucle for para guardar solo palabras
+  válidas.
+
+[Desplazar a líneas 49 - 139: CAPA 2 - CAPA DE LÓGICA]
+En la Capa de Lógica controlo todo el estado de la partida:
+- En elegir_palabra_nueva() utilizo un bucle while para evitar que salga la
+  misma palabra dos veces seguidas.
+- En obtener_palabra_oculta() y palabra_esta_completa() utilizo bucles for para
+  construir los guiones bajos con las letras acertadas y verificar si el jugador
+  ya completó la palabra.
+- En evaluar_letra() implemento las estructuras condicionales (if / else) del
+  diagrama de flujo: valido que la entrada sea una sola letra, controlo que no
+  esté repetida, y verifico si está en la palabra secreta. Si falla, sumo 1 al
+  contador de fallos; y cuando llega a MAX_FALLOS (que es 8), marco
+  juego_terminado = True y devuelvo el mensaje de derrota revelando la palabra.
+
+[Desplazar a líneas 141 - 422: CAPA 3 - CAPA DE PRESENTACIÓN]
+Por último, en la Capa de Presentación:
+- dibujar_ahorcado() usa condicionales if del 1 al 8 para ir dibujando paso a
+  paso la horca, la cuerda, el cuerpo del muñeco y, en el fallo 8, los ojos en
+  X y la boca triste indicando el fin del juego.
+- actualizar_pantalla() refresca la palabra, el contador 'Fallos: X de 8' y
+  bloquea la caja de entrada y el botón 'Enviar' cuando la partida termina,
+  evitando que el juego se reinicie solo o permita seguir escribiendo.
+- Y en main() creo la ventana principal dividida en dos marcos (Frame): el
+  panel izquierdo con todos los controles y el panel derecho con el Canvas del
+  ahorcado."
+
+
+--------------------------------------------------------------------------------
+5. DEMOSTRACIÓN EN VIVO Y CIERRE (~45 segundos)
+--------------------------------------------------------------------------------
+[En pantalla: Abrir terminal en la carpeta del proyecto, ejecutar
+ "python ahorcado.py" y mostrar la ventana del juego]
+
+"Ahora voy a demostrar el programa funcionando en vivo:
+
+1. Al ejecutarlo, carga las palabras desde palabras.txt, muestra los guiones de
+   la palabra secreta y 'Fallos: 0 de 8' en el lado izquierdo, y la base de la
+   horca en el lado derecho.
+
+2. [Acción: escribir un número o dos letras y pulsar 'Enviar']
+   Si ingreso un dato inválido, el sistema muestra una advertencia y no suma
+   ningún fallo.
+
+3. [Acción: ingresar una letra correcta y luego volver a enviar la misma letra]
+   Cuando acierto, la letra se revela en su posición; y si intento repetirla,
+   el programa avisa que ya fue probada.
+
+4. [Acción: ingresar letras incorrectas hasta llegar a 'Fallos: 8 de 8']
+   Con cada error el contador sube de 1 en 1 y el muñeco se va completando a la
+   derecha. Al llegar a 8 de 8, aparece el mensaje de derrota mostrando cuál era
+   la palabra secreta y se bloquea el botón 'Enviar'.
+
+5. [Acción: hacer clic en 'Jugar de nuevo']
+   Finalmente, al presionar 'Jugar de nuevo', se elige una nueva palabra al azar
+   y todo se reinicia a 0 de 8 listo para otra partida.
+
+Con esto queda demostrada la relación entre el diagrama de flujo mejorado, la
+arquitectura de tres capas y el funcionamiento completo del código.
+¡Muchas gracias!"
+
+
+--------------------------------------------------------------------------------
+CONSEJO PARA LA GRABACIÓN
+--------------------------------------------------------------------------------
+- Si también quieres mostrar una partida ganada en pocos segundos, revisa
+  rápidamente las palabras de palabras.txt según la cantidad de guiones bajos
+  que aparezcan en pantalla.
+================================================================================
