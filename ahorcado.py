@@ -11,8 +11,8 @@ ARCHIVO_PALABRAS = os.path.join(CARPETA_ACTUAL, "palabras.txt")
 MAX_FALLOS = 8
 
 # CAPA 1: CAPA DE DATOS
-# Encargada de leer y preparar las palabras desde el archivo de texto (.txt).
 
+# Encargada de leer y preparar las palabras desde el archivo de texto (.txt).
 def limpiar_palabra(texto):
     """Elimina espacios, pasa a mayúsculas y quita tildes básicas."""
     palabra = texto.strip().upper()
@@ -27,7 +27,7 @@ def limpiar_palabra(texto):
         palabra = palabra.replace(con_tilde, sin_tilde)
     return palabra
 
-
+# Lee las palabras desde un archivo .txt y devuelve una lista válida.
 def cargar_palabras(ruta_archivo):
     """Lee las palabras desde un archivo .txt y devuelve una lista válida."""
     palabras = []
@@ -57,6 +57,7 @@ fallos = 0
 letras_probadas = []
 juego_terminado = False
 
+# elegimos una palabra aleatoria de la lista, evitando repetir la anterior
 def elegir_palabra_nueva():
     """Selecciona una palabra aleatoria intentando no repetir la anterior."""
     nueva = random.choice(lista_palabras)
@@ -67,7 +68,7 @@ def elegir_palabra_nueva():
 
     return nueva
 
-
+# Reinicia las variables de lógica para comenzar una nueva partida
 def iniciar_partida():
     """Reinicia las variables de lógica para comenzar una nueva partida."""
     global palabra_secreta, palabra_anterior, fallos
@@ -79,6 +80,7 @@ def iniciar_partida():
     letras_probadas = []
     juego_terminado = False
 
+# Función que construye la palabra oculta con guiones bajos y las letras acertadas
 def obtener_palabra_oculta():
     """Construye la palabra con guiones bajos y las letras ya acertadas."""
     resultado = []
@@ -92,6 +94,7 @@ def obtener_palabra_oculta():
 
     return " ".join(resultado)
 
+# Función que verifica si todas las letras de la palabra ya fueron adivinadas
 def palabra_esta_completa():
     """Devuelve True si todas las letras de la palabra ya fueron adivinadas."""
     for letra in palabra_secreta:
@@ -99,6 +102,7 @@ def palabra_esta_completa():
             return False
     return True
 
+# Función que evalúa la letra ingresada por el jugador y aplica las reglas del juego
 def evaluar_letra(entrada):
     """
     Valida la letra ingresada y aplica las reglas del juego.
@@ -139,8 +143,8 @@ def evaluar_letra(entrada):
             return ("pierde", f"¡Perdiste! La palabra era: {palabra_secreta}")
         return ("fallo", f"Incorrecto. La letra '{letra}' no está.")
 
-# CAPA 3: CAPA DE PRESENTACIÓN (INTERFAZ GRÁFICA CON TKINTER)
-
+# CAPA 3: CAPA DE PRESENTACIÓN
+# Contiene la interfaz gráfica, los botones y el canvas donde se dibuja el muñeco.
 def dibujar_ahorcado(canvas, num_fallos):
     """Dibuja la horca y el muñeco en 8 pasos según los fallos (0 a 8)."""
     canvas.delete("all")
